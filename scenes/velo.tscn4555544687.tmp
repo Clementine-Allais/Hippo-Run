@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dg5jn57bv11bf"]
+
+[ext_resource type="Script" uid="uid://b7e1ydcntxkli" path="res://scripts/player.gd" id="1_xlo5g"]
+[ext_resource type="Texture2D" uid="uid://gvjd373fwbcq" path="res://assets/sprites/bike/bike_auto.png" id="2_xlo5g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xlo5g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xlo5g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(11.027224, 30.011147)
+
+[node name="player" type="CharacterBody2D" unique_id=406933505]
+rotation = 3.1274276
+script = ExtResource("1_xlo5g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=79752077]
+visibility_layer = 2
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_xlo5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440015818]
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_lnu2h")

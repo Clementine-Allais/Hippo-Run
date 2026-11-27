@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdalwoiqhw4au"]
+
+[ext_resource type="Script" uid="uid://b40mt10nhjt8e" path="res://scripts/hitbox.gd" id="1_0vdsg"]
+
+[node name="Hitbox" type="Area2D" unique_id=119086067]
+script = ExtResource("1_0vdsg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

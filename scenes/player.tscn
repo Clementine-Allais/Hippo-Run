@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dg5jn57bv11bf"]
+
+[ext_resource type="Script" uid="uid://b7e1ydcntxkli" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://b6tbmp6btrh5i" path="res://assets/sprites/bike/hipo_top_view-Photoroom.png" id="2_dqkch"]
+[ext_resource type="PackedScene" uid="uid://brw0aq3cj4v2i" path="res://scenes/attack.tscn" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://dypii35qof0t6" path="res://scenes/health.tscn" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://gd7vexhn0uew" path="res://scenes/gui.tscn" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://dsb8xf07v606k" path="res://scripts/animation_controller_player.gd" id="6_tuyoq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ccstn"]
+height = 53.99828
+
+[node name="player" type="CharacterBody2D" unique_id=406933505]
+script = ExtResource("1_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440015818]
+position = Vector2(-4.7683716e-07, 0)
+rotation = 1.5628442
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("CapsuleShape2D_ccstn")
+
+[node name="photo_hippo" type="Sprite2D" parent="." unique_id=560830621]
+rotation = -1.5707964
+scale = Vector2(0.07681983, 0.079402834)
+texture = ExtResource("2_dqkch")
+
+[node name="Attack" parent="." unique_id=188990274 instance=ExtResource("4_dqkch")]
+attack_damage = 11
+
+[node name="Health" parent="." unique_id=1342336995 instance=ExtResource("4_qlg0r")]
+health = 50
+
+[node name="AnimationController" type="Node2D" parent="." unique_id=1270349822 node_paths=PackedStringArray("gui")]
+script = ExtResource("6_tuyoq")
+gui = NodePath("../CanvasLayer/GUI")
+metadata/_custom_type_script = "uid://djcf021e2egii"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=755850143]
+
+[node name="GUI" parent="CanvasLayer" unique_id=621010286 instance=ExtResource("5_qlg0r")]
