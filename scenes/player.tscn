@@ -19,7 +19,7 @@ rotation = 1.5628442
 scale = Vector2(1.0000002, 1.0000002)
 shape = SubResource("CapsuleShape2D_ccstn")
 
-[node name="photo_hippo" type="Sprite2D" parent="." unique_id=560830621]
+[node name="Sprite_Hippo" type="Sprite2D" parent="." unique_id=560830621]
 rotation = -1.5707964
 scale = Vector2(0.07681983, 0.079402834)
 texture = ExtResource("2_dqkch")
