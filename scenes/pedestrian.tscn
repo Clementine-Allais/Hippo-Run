@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://nuwivd8bui25" path="res://scripts/pedestrian.gd" id="1_ccstn"]
 [ext_resource type="Texture2D" uid="uid://5puevl6kb0df" path="res://assets/sprites/pedestrian/pedestrian_frames-removebg-preview.png" id="2_55wug"]
-[ext_resource type="PackedScene" uid="uid://cdalwoiqhw4au" path="res://scenes/hitbox.tscn" id="3_55wug"]
+[ext_resource type="PackedScene" uid="uid://cdalwoiqhw4au" path="res://scenes/hit_box.tscn" id="3_55wug"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2pcv"]
 atlas = ExtResource("2_55wug")

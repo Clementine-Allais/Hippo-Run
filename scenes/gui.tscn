@@ -171,12 +171,7 @@ offset_bottom = 30.0
 
 [node name="Control" type="PanelContainer" parent="." unique_id=1677198750]
 layout_mode = 0
-offset_right = 167.0
-offset_bottom = 175.0
-
-[node name="BG" type="ColorRect" parent="Control" unique_id=2118760956]
-layout_mode = 2
-color = Color(0.69965345, 0.69965345, 0.69965345, 0.36078432)
+accessibility_region = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1774045745]
 scale = Vector2(0.8186275, 0.85784316)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://w1aiuqssmix5"]
+
+[ext_resource type="Script" uid="uid://ceegnhfvhh22s" path="res://scripts/hurt_box.gd" id="1_6dlxb"]
+
+[node name="HurtBox" type="Area2D" unique_id=375747752]
+script = ExtResource("1_6dlxb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

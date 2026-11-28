@@ -2,34 +2,41 @@
 
 [ext_resource type="Texture2D" uid="uid://dynalaodcrdkv" path="res://assets/sprites/enemies/cactus.png" id="1_4ra3w"]
 [ext_resource type="PackedScene" uid="uid://dypii35qof0t6" path="res://scenes/health.tscn" id="1_md0e3"]
-[ext_resource type="PackedScene" uid="uid://cdalwoiqhw4au" path="res://scenes/hitbox.tscn" id="2_4ra3w"]
+[ext_resource type="PackedScene" uid="uid://cdalwoiqhw4au" path="res://scenes/hit_box.tscn" id="2_4ra3w"]
+[ext_resource type="PackedScene" uid="uid://dfx5mlx5wrpm6" path="res://scenes/components.tscn" id="2_c4w8v"]
 [ext_resource type="PackedScene" uid="uid://brw0aq3cj4v2i" path="res://scenes/attack.tscn" id="3_5uy6h"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_h2us6"]
-radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ikmum"]
 radius = 26.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2us6"]
+radius = 8.0
+
 [node name="enemy" type="StaticBody2D" unique_id=1084630828]
+collision_layer = 5
+
+[node name="Hitbox" parent="." unique_id=119086067 node_paths=PackedStringArray("attack") instance=ExtResource("2_4ra3w")]
+collision_layer = 0
+collision_mask = 2
+attack = NodePath("../Components/Attack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=780255330]
+position = Vector2(-1, -8)
+shape = SubResource("CircleShape2D_ikmum")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=203698544]
 position = Vector2(-2.0000005, -7.999999)
 scale = Vector2(0.04021622, 0.03481013)
 texture = ExtResource("1_4ra3w")
 
-[node name="Hitbox2" type="CollisionShape2D" parent="." unique_id=1204018703]
+[node name="BoxColliding" type="CollisionShape2D" parent="." unique_id=1204018703]
 position = Vector2(-1, -8)
 shape = SubResource("CircleShape2D_h2us6")
 
-[node name="Health" parent="." unique_id=1281664083 instance=ExtResource("1_md0e3")]
+[node name="Components" parent="." unique_id=530364477 instance=ExtResource("2_c4w8v")]
+
+[node name="Health" parent="Components" unique_id=1281664083 instance=ExtResource("1_md0e3")]
 health = 30
 
-[node name="Attack" parent="." unique_id=188990274 instance=ExtResource("3_5uy6h")]
+[node name="Attack" parent="Components" unique_id=188990274 instance=ExtResource("3_5uy6h")]
 attack_damage = 9
-
-[node name="Hitbox" parent="." unique_id=119086067 instance=ExtResource("2_4ra3w")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=780255330]
-position = Vector2(-1, -8)
-shape = SubResource("CircleShape2D_ikmum")
